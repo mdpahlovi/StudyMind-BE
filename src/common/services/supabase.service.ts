@@ -1,9 +1,11 @@
 import { GetMimeType } from '@/utils/utils';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SupabaseClient, createClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
 import * as fs from 'fs';
 import * as path from 'path';
+
+type SupabaseClient = ReturnType<typeof createClient>;
 
 @Injectable()
 export class SupabaseService {
@@ -38,7 +40,7 @@ export class SupabaseService {
         return tempPath;
     }
 
-    get storage() {
+    get storage(): ReturnType<SupabaseClient['storage']['from']> {
         return this.supabase.storage.from('studymind');
     }
 
