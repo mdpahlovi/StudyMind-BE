@@ -23,10 +23,14 @@ COPY package*.json ./
 
 RUN npm ci --omit=dev
 
+# Drizzle Kit CLI is needed at runtime for `npm run db:migrate`.
+RUN npm install --no-save "drizzle-kit@$(node -p "require('./package.json').devDependencies['drizzle-kit']")"
+
 RUN mkdir -p /app/public
 
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/.env ./
+COPY --from=build /app/src/database/ ./src/database/
+COPY --from=build /app/drizzle.config.ts ./drizzle.config.ts
 
 EXPOSE 4000
 
